@@ -27,10 +27,10 @@ ChartJS.register(
 
 const initialHoldings = [
   { ticker: 'BHP.AX', name: 'BHP Group', shares: 15, price: 62.20, avgCost: 63.61, note: '' },
-  { ticker: 'LYC.AX', name: 'Lynas Rare Earths', shares: 91, price: 16.62, avgCost: 16.40, note: '' },
-  { ticker: 'VAS.AX', name: 'Vanguard Australian Shares', shares: 13, price: 112.47, avgCost: 111.20, note: '' },
-  { ticker: 'IOZ.AX', name: 'iShares Core S&P/ASX 200', shares: 47, price: 36.36, avgCost: 36.10, note: '' },
-  { ticker: 'MCP.AX', name: "McPherson's", shares: 6550, price: 0.15, avgCost: 0.155, note: '' },
+  { ticker: 'LYC.AX', name: 'Lynas Rare Earths', shares: 91, price: 16.62, avgCost: 16.54, note: '' },
+  { ticker: 'VAS.AX', name: 'Vanguard Australian Shares', shares: 13, price: 112.47, avgCost: 111.69, note: '' },
+  { ticker: 'IOZ.AX', name: 'iShares Core S&P/ASX 200', shares: 47, price: 36.36, avgCost: 36.46, note: '' },
+  { ticker: 'MCP.AX', name: "McPherson's", shares: 6550, price: 0.15, avgCost: 0.15, note: '' },
   { ticker: 'ARU.AX', name: 'Arafura Rare Earths', shares: 2462, price: 0.215, avgCost: 0.21, note: '' },
 ];
 
@@ -57,6 +57,11 @@ const initialTransactions = [
   { date: '11/08/2026', type: 'BUY', ticker: 'LYC.AX', shares: 59, price: 16.85 },
   { date: '10/08/2026', type: 'BUY', ticker: 'ARU.AX', shares: 2462, price: 0.21 },
   { date: '10/08/2026', type: 'BUY', ticker: 'MCP.AX', shares: 1765, price: 0.16 },
+  { date: '10/08/2026', type: 'BUY', ticker: 'MCP.AX', shares: 1143, price: 0.155 },
+  { date: '31/07/2026', type: 'BUY', ticker: 'IOZ.AX', shares: 20, price: 35.99 },
+  { date: '21/07/2026', type: 'BUY', ticker: 'VAS.AX', shares: 5, price: 108.99 },
+  { date: '21/07/2026', type: 'BUY', ticker: 'LYC.AX', shares: 32, price: 15.96 },
+  { date: '24/06/2026', type: 'BUY', ticker: 'MCP.AX', shares: 3642, price: 0.14 },
 ];
 
 const fullPriceHistory = {
@@ -93,17 +98,17 @@ function App() {
 
   const [cash, setCash] = useState(() => {
     const saved = localStorage.getItem('react-cash');
-    return saved ? Number(saved) : 2450;
+    return saved ? Number(saved) : 187.93;
   });
 
   const [totalDividends, setTotalDividends] = useState(() => {
     const saved = localStorage.getItem('react-dividends');
-    return saved ? Number(saved) : 340;
+    return saved ? Number(saved) : 0;
   });
 
   const [realizedPL, setRealizedPL] = useState(() => {
     const saved = localStorage.getItem('react-realizedPL');
-    return saved ? Number(saved) : 1280;
+    return saved ? Number(saved) : 0;
   });
 
   const [transactions, setTransactions] = useState(() => {
@@ -269,7 +274,6 @@ function App() {
     } else if (holdingsSort === 'shares') {
       result = b.shares - a.shares;
     } else {
-      // value (default)
       result = (b.shares * b.price) - (a.shares * a.price);
     }
 
@@ -541,11 +545,11 @@ function App() {
 
   const resetPortfolio = () => {
     setShowMenu(false);
-    if (!window.confirm('Reset everything back to the original demo data?')) return;
+    if (!window.confirm('Reset everything back to your real starting data?')) return;
     setHoldings(initialHoldings);
-    setCash(2450);
-    setTotalDividends(340);
-    setRealizedPL(1280);
+    setCash(187.93);
+    setTotalDividends(0);
+    setRealizedPL(0);
     setTransactions(initialTransactions);
     setGoals(defaultGoals);
     setSelected('LYC.AX');
@@ -555,7 +559,7 @@ function App() {
     setWatchlistFilter('all');
     touchUpdated();
     ['react-holdings','react-cash','react-dividends','react-realizedPL','react-transactions','react-goals','react-lastUpdated','react-selected','react-range','react-holdingsSort','react-holdingsSortDir','react-watchlistFilter'].forEach(k => localStorage.removeItem(k));
-    showToast('Portfolio reset to original demo data');
+    showToast('Portfolio reset to your real data');
   };
 
   const clearTransactions = () => {
